@@ -9,6 +9,8 @@ for (const [n, c] of [["data.js", data], ["app.js", app]]) {
 const out = tpl.replace("/*DATA*/", () => data).replace("/*APP*/", () => app);
 fs.mkdirSync(__dirname + "/..", { recursive: true });
 fs.writeFileSync(__dirname + "/../index.html", out);
+fs.mkdirSync(__dirname + "/../docs", { recursive: true });
+for (const f of ["index.html", "manifest.webmanifest", "icon.svg", "icon-180.png", "icon-512.png", ".nojekyll"]) fs.copyFileSync(__dirname + "/../" + f, __dirname + "/../docs/" + f);
 // Extract the scripts back out for a syntax check.
 const scripts = [...out.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
 fs.writeFileSync("/tmp/page-scripts.js", scripts.join("\n;\n"));
